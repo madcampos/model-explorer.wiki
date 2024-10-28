@@ -38,14 +38,68 @@ The important part here is the `EditableAttributeList`, it tells information abo
 Here is an example of how that looks like:
 
 ```jsonc
-// TODO
+{
+  "graphs": [
+    {
+      "id": "ttir-graph",
+      "nodes": [
+        {
+          "id": "forward0",
+          "label": "forward",
+          "namespace": "",
+          "subgraphIds": [],
+          "attrs": [
+            {
+              "key": "function_type",
+              "value": "(tensor<8x64x128xf32>, tensor<8x64x128xf32>) -> tensor<8x64x128xf32>"
+            },
+            {
+              "key": "sym_name",
+              "value": "\"forward\"",
+              // Atribute is a editable using a value list
+              "editable": {
+                "input_type": "value_list",
+                "options": [
+                  "foo",
+                  "bar",
+                  "baz"
+                ]
+              }
+            },
+            {
+              "key": "shape",
+              "value": "[8, 64, 128]",
+              // Attribute is editable using an integer list
+              "editable": {
+                "input_type": "int_list",
+                "min_size": 1,
+                "max_size": 3,
+                "min_value": 0,
+                "max_value": 128,
+                "step": 32
+              }
+            }
+
+            // ...
+          ],
+          "incomingEdges": [],
+          "outputsMetadata": [],
+          "inputsMetadata": [],
+          "style": null
+        }
+
+        // ...
+      ]
+    }
+  ]
+}
 ```
 
 ## Editable attribute types
 
-### Option list
+### Value list
 
-If you want to display a list of options for the node attribute, you need to use the `EditableValueListAttribute` type when sending the `editable` property.
+If you want to display a list of value for the node attribute, you need to use the `EditableValueListAttribute` type when sending the `editable` property.
 
 Here is the type:
 ```typescript
@@ -59,9 +113,16 @@ The `input_type` property is fixed to `value_list`.
 
 The `options` property is a list of strings containing the options to display. If the list doesn't include the current value of the node attribute, the current value will be added to the list.
 
-Here is an example:
+Here is an example of the `editable` property:
 ```jsonc
-// TODO
+{
+  "input_type": "value_list",
+  "options": [
+    "foo",
+    "bar",
+    "baz"
+  ]
+}
 ```
 
 ### Integer list
@@ -88,7 +149,14 @@ The `min_value` and `max_value` properties are used to define the range used by 
 
 The `step` property is used to define the how much to jump each time, for example, a step of 8 means it goes like this: 8, 16, 24, 32, etc.
 
-Here is an example:
+Here is an example of the `editable` property:
 ```jsonc
-// TODO
+{
+  "input_type": "int_list",
+  "min_size": 1,
+  "max_size": 3,
+  "min_value": 0,
+  "max_value": 128,
+  "step": 32
+}
 ```
