@@ -99,6 +99,8 @@ Here is an example of how that looks like:
 
 ### Value list
 
+![image](https://github.com/user-attachments/assets/752d5606-7828-43a9-b9d9-69e01e473597)
+
 If you want to display a list of value for the node attribute, you need to use the `EditableValueListAttribute` type when sending the `editable` property.
 
 Here is the type:
@@ -126,6 +128,8 @@ Here is an example of the `editable` property:
 ```
 
 ### Integer list
+
+![image](https://github.com/user-attachments/assets/bb7504f6-6c98-474f-b6a9-c6c61f515b6e)
 
 It you want to display a list of integers, you need to use the `EditableIntAttribute` type when sending the `editable` property.
 
