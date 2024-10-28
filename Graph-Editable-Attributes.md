@@ -43,7 +43,7 @@ Here is an example of how that looks like:
 
 ## Editable attribute types
 
-### Editable list
+### Option list
 
 If you want to display a list of options for the node attribute, you need to use the `EditableValueListAttribute` type when sending the `editable` property.
 
@@ -58,6 +58,35 @@ export interface EditableValueListAttribute {
 The `input_type` property is fixed to `value_list`.
 
 The `options` property is a list of strings containing the options to display. If the list doesn't include the current value of the node attribute, the current value will be added to the list.
+
+Here is an example:
+```jsonc
+// TODO
+```
+
+### Integer list
+
+It you want to display a list of integers, you need to use the `EditableIntAttribute` type when sending the `editable` property.
+
+Here is the type:
+```typsecript
+export interface EditableIntAttribute {
+  input_type: 'int_list';
+  min_size: number;
+  max_size: number;
+  min_value: number;
+  max_value: number;
+  step: number;
+}
+```
+
+The `input_type` property is fixed to `int_list`.
+
+The `min_size` and `max_size` properties define the number of integers on the list. If your list size is dynamic, set both to different numbers.
+
+The `min_value` and `max_value` properties are used to define the range used by the numbers, for example, the number has to be in the 0 to 10 range.
+
+The `step` property is used to define the how much to jump each time, for example, a step of 8 means it goes like this: 8, 16, 24, 32, etc.
 
 Here is an example:
 ```jsonc
